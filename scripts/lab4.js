@@ -7,7 +7,8 @@
  */
 function sumValues(num1, num2, add) {
     if (add) {
-        const result = 0;
+        // FIX: Changed const to let
+        let result = 0;
 
         result = num1 + num2;
 
@@ -27,9 +28,10 @@ function sumValues(num1, num2, add) {
 function discountPrices(prices, discount) {
     const discounted = []
     const length = prices.length;
-    let discountedPrice = 0
+    
     for(let i = 0; i < length; i++) {
-        discountedPrice += prices[i] * (1 - discount);
+        // FIX: Moved discountedPrice inside the loop and removed the '+' from '+='
+        let discountedPrice = prices[i] * (1 - discount);
         discounted.push(discountedPrice);
     }
 
